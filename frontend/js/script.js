@@ -26,7 +26,21 @@ function tampilkanLaporan(data) {
     const lokasi = document.createElement("p");
     lokasi.textContent = "Lokasi: " + data.lokasi;
 
-    kartu.append(judul, status, lokasi);
+    // Tombol detail
+    const tombolDetail = document.createElement("button");
+    tombolDetail.textContent = "Lihat Detail";
+    tombolDetail.classList.add("detail-button");
+
+    tombolDetail.addEventListener("click", function() {
+        document.getElementById("detailNama").textContent = data.nama;
+        document.getElementById("detailStatus").textContent =
+            "Barang " + data.status;
+        document.getElementById("detailLokasi").textContent = data.lokasi;
+
+        document.getElementById("modalDetail").style.display = "flex";
+    });
+
+    kartu.append(judul, status, lokasi, tombolDetail);
 
     daftarLaporan.prepend(kartu);
 }
@@ -117,3 +131,21 @@ pencarianLaporan.addEventListener("input", filterLaporan);
 
 // Jalankan filter ketika pengguna memilih status
 filterStatus.addEventListener("change", filterLaporan);
+
+// Menutup modal detail
+const modalDetail = document.getElementById("modalDetail");
+const tutupDetail = document.getElementById("tutupDetail");
+
+// Tombol tutup
+tutupDetail.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    modalDetail.style.display = "none";
+});
+
+// Menutup modal ketika klik area luar
+modalDetail.addEventListener("click", function(event) {
+    if (event.target === modalDetail) {
+        modalDetail.style.display = "none";
+    }
+});
