@@ -26,6 +26,14 @@ function tampilkanLaporan(data) {
     const lokasi = document.createElement("p");
     lokasi.textContent = "Lokasi: " + data.lokasi;
 
+    const deskripsi = document.createElement("p");
+deskripsi.textContent = "Deskripsi: " + (data.deskripsi || "-");
+
+const tanggal = document.createElement("p");
+tanggal.textContent = "Tanggal: " + (data.tanggal || "-");
+
+
+
     // Tombol detail
     const tombolDetail = document.createElement("button");
     tombolDetail.textContent = "Lihat Detail";
@@ -40,7 +48,14 @@ function tampilkanLaporan(data) {
         document.getElementById("modalDetail").style.display = "flex";
     });
 
-    kartu.append(judul, status, lokasi, tombolDetail);
+    kartu.append(
+    judul,
+    status,
+    lokasi,
+    deskripsi,
+    tanggal,
+    tombolDetail
+);
 
     daftarLaporan.prepend(kartu);
 }
