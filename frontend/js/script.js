@@ -71,9 +71,11 @@ formLaporan.addEventListener("submit", function(event) {
 
     // Membuat objek laporan
     const laporanBaru = {
-        nama: nama,
-        status: status,
-        lokasi: lokasi
+    nama: nama,
+    status: status,
+    lokasi: lokasi,
+    deskripsi: deskripsi,
+    tanggal: tanggal
     };
 
     // Menyimpan laporan ke array
