@@ -63,6 +63,12 @@ formLaporan.addEventListener("submit", function(event) {
     const lokasi = document
         .getElementById("lokasiBarang").value.trim();
 
+    const deskripsi = document
+        .getElementById("deskripsi").value.trim();
+
+    const tanggal = document
+    .getElementById("tanggal").value;
+
     // Membuat objek laporan
     const laporanBaru = {
         nama: nama,
