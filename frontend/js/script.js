@@ -1,50 +1,75 @@
 
-// Menampilkan tahun secara otomatis
+// Menampilkan tahun otomatis pada footer
 const tahunSekarang = new Date().getFullYear();
-
 document.getElementById("tahun").textContent = tahunSekarang;
 
-
-// Mengambil elemen form
+// Mengambil elemen HTML
 const formLaporan = document.getElementById("formLaporan");
-
-// Mengambil daftar laporan
 const daftarLaporan = document.getElementById("daftarLaporan");
 
-// Menambahkan laporan baru
-formLaporan.addEventListener("submit", function(event) {
+// Mengambil data laporan dari LocalStorage
+let dataLaporan = JSON.parse(
+    localStorage.getItem("laporanBarang")
+) || [];
 
-    // Mencegah halaman melakukan reload
-    event.preventDefault();
-
-    // Mengambil nilai input
-    const nama = document.getElementById("namaBarang").value.trim();
-    const status = document.getElementById("statusBarang").value;
-    const lokasi = document.getElementById("lokasiBarang").value.trim();
-
-    // Membuat kartu laporan
+// Fungsi membuat kartu laporan
+function tampilkanLaporan(data) {
     const kartu = document.createElement("div");
     kartu.classList.add("report-card");
 
-    // Membuat judul barang
     const judul = document.createElement("h3");
-    judul.textContent = nama;
+    judul.textContent = data.nama;
 
-    // Membuat informasi status
-    const infoStatus = document.createElement("p");
-    infoStatus.textContent = "Status: Barang " + status;
+    const status = document.createElement("p");
+    status.textContent = "Status: Barang " + data.status;
 
-    // Membuat informasi lokasi
-    const infoLokasi = document.createElement("p");
-    infoLokasi.textContent = "Lokasi: " + lokasi;
+    const lokasi = document.createElement("p");
+    lokasi.textContent = "Lokasi: " + data.lokasi;
 
-    // Memasukkan informasi ke kartu
-    kartu.append(judul, infoStatus, infoLokasi);
+    kartu.append(judul, status, lokasi);
 
-    // Menampilkan kartu di halaman
     daftarLaporan.prepend(kartu);
+}
+
+// Menampilkan laporan yang tersimpan
+dataLaporan.forEach(function(data) {
+    tampilkanLaporan(data);
+});
+
+// Menambahkan laporan baru
+formLaporan.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const nama = document
+        .getElementById("namaBarang").value.trim();
+
+    const status = document
+        .getElementById("statusBarang").value;
+
+    const lokasi = document
+        .getElementById("lokasiBarang").value.trim();
+
+    // Membuat objek laporan
+    const laporanBaru = {
+        nama: nama,
+        status: status,
+        lokasi: lokasi
+    };
+
+    // Menyimpan laporan ke array
+    dataLaporan.push(laporanBaru);
+
+    // Menyimpan data ke LocalStorage
+    localStorage.setItem(
+        "laporanBarang",
+        JSON.stringify(dataLaporan)
+    );
+
+    // Menampilkan laporan baru
+    tampilkanLaporan(laporanBaru);
 
     // Mengosongkan form
     formLaporan.reset();
 
+    alert("Laporan berhasil ditambahkan!");
 });
