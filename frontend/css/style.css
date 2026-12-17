@@ -1,0 +1,236 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f8fc;
+    color: #263445;
+}
+
+/* NAVBAR */
+header {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1769aa;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #263445;
+    font-weight: bold;
+}
+
+.nav-menu a:hover {
+    color: #1769aa;
+}
+
+.nav-button {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-login,
+.btn-register {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+.btn-login {
+    color: #1769aa;
+    border: 1px solid #1769aa;
+}
+
+.btn-register {
+    background-color: #1769aa;
+    color: white;
+}
+
+/* HERO */
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    background: linear-gradient(120deg, #1769aa, #48a6df);
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.btn-main {
+    display: inline-block;
+    background-color: white;
+    color: #1769aa;
+    padding: 14px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ABOUT */
+.about {
+    padding: 70px 10%;
+    text-align: center;
+}
+
+.about h2,
+.reports h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #1769aa;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* REPORTS */
+.reports {
+    padding: 70px 10%;
+    text-align: center;
+    background-color: #edf4fa;
+}
+
+.report-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.report-card {
+    background-color: white;
+    width: 280px;
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.report-card h3 {
+    color: #1769aa;
+    margin-bottom: 15px;
+}
+
+.report-card p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+footer {
+    background-color: #173b5c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .about,
+    .reports {
+        padding: 50px 7%;
+    }
+}
+
+
+/* FORM LAPORAN */
+.form-laporan {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-laporan input,
+.form-laporan select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-laporan button {
+    padding: 13px;
+    background-color: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.form-laporan button:hover {
+    background-color: #104d80;
+}

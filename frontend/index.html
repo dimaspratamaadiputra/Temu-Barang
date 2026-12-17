@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEMU BARANG - Barang Hilang dan Ditemukan</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">TEMU BARANG</div>
+
+            <ul class="nav-menu">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#laporan">Laporan Barang</a></li>
+            </ul>
+
+            <div class="nav-button">
+                <a href="#" class="btn-login">Login</a>
+                <a href="#" class="btn-register">Daftar</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="hero-content">
+            <h1>Barang Hilang?<br>Temukan Kembali!</h1>
+
+            <p>
+                TEMU BARANG membantu kamu menemukan barang
+                yang hilang dan melaporkan barang yang ditemukan.
+            </p>
+
+            <a href="#laporan" class="btn-main">
+                Lihat Laporan Barang
+            </a>
+        </div>
+    </section>
+
+    <!-- Tentang -->
+    <section class="about" id="tentang">
+        <h2>Tentang TEMU BARANG</h2>
+
+        <p>
+            TEMU BARANG merupakan platform informasi barang
+            hilang dan ditemukan yang memudahkan pengguna
+            untuk saling membantu menemukan barang.
+        </p>
+    </section>
+
+    
+<!-- Laporan Barang -->
+<section class="reports" id="laporan">
+    <h2>Laporan Barang</h2>
+    <p>Tambahkan informasi barang hilang atau ditemukan.</p>
+
+    <form id="formLaporan" class="form-laporan">
+
+        <input
+            type="text"
+            id="namaBarang"
+            placeholder="Nama barang"
+            required
+        >
+
+        <select id="statusBarang" required>
+            <option value="">Pilih status barang</option>
+            <option value="Hilang">Barang Hilang</option>
+            <option value="Ditemukan">Barang Ditemukan</option>
+        </select>
+
+        <input
+            type="text"
+            id="lokasiBarang"
+            placeholder="Lokasi barang"
+            required
+        >
+
+        <button type="submit">Tambah Laporan</button>
+    </form>
+
+    <div class="report-container" id="daftarLaporan">
+        <div class="report-card">
+            <h3>Tas Ransel</h3>
+            <p>Status: Barang Hilang</p>
+            <p>Lokasi: Area Kampus</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Handphone</h3>
+            <p>Status: Barang Ditemukan</p>
+            <p>Lokasi: Perpustakaan</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Dompet</h3>
+            <p>Status: Barang Hilang</p>
+            <p>Lokasi: Area Parkir</p>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+    <p>
+        &copy; <span id="tahun"></span>
+        TEMU BARANG. Semua Hak Dilindungi.
+    </p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
