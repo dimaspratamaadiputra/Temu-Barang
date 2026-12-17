@@ -64,7 +64,31 @@
 
     <form id="formLaporan" class="form-laporan">
 
-        <div class="form-group">
+    <!-- Nama Barang -->
+    <input
+        type="text"
+        id="namaBarang"
+        placeholder="Nama barang"
+        required
+    >
+
+    <!-- Status Barang -->
+    <select id="statusBarang" required>
+        <option value="">Pilih status barang</option>
+        <option value="Hilang">Barang Hilang</option>
+        <option value="Ditemukan">Barang Ditemukan</option>
+    </select>
+
+    <!-- Lokasi Barang -->
+    <input
+        type="text"
+        id="lokasiBarang"
+        placeholder="Lokasi barang"
+        required
+    >
+
+    <!-- Deskripsi Barang -->
+    <div class="form-group">
         <label for="deskripsi">Deskripsi Barang</label>
         <textarea
             id="deskripsi"
@@ -75,38 +99,20 @@
         ></textarea>
     </div>
 
+    <!-- Tanggal Kejadian -->
     <div class="form-group">
-    <label for="tanggal">Tanggal Kejadian</label>
-    <input
-        type="date"
-        id="tanggal"
-        name="tanggal"
-        required
-    >
+        <label for="tanggal">Tanggal Kejadian</label>
+        <input
+            type="date"
+            id="tanggal"
+            name="tanggal"
+            required
+        >
     </div>
 
-        <input
-            type="text"
-            id="namaBarang"
-            placeholder="Nama barang"
-            required
-        >
+    <button type="submit">Tambah Laporan</button>
 
-        <select id="statusBarang" required>
-            <option value="">Pilih status barang</option>
-            <option value="Hilang">Barang Hilang</option>
-            <option value="Ditemukan">Barang Ditemukan</option>
-        </select>
-
-        <input
-            type="text"
-            id="lokasiBarang"
-            placeholder="Lokasi barang"
-            required
-        >
-
-        <button type="submit">Tambah Laporan</button>
-    </form>
+</form>
 
 
 <!-- Pencarian Laporan -->
