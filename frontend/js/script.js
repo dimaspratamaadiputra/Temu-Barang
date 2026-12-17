@@ -73,3 +73,33 @@ formLaporan.addEventListener("submit", function(event) {
 
     alert("Laporan berhasil ditambahkan!");
 });
+
+
+// Fitur pencarian laporan
+const pencarianLaporan = document.getElementById("pencarianLaporan");
+
+pencarianLaporan.addEventListener("input", function() {
+
+    // Mengambil kata yang dicari
+    const kataKunci = pencarianLaporan.value.toLowerCase();
+
+    // Mengambil semua kartu laporan
+    const semuaKartu = document.querySelectorAll(
+        "#daftarLaporan .report-card"
+    );
+
+    // Memeriksa nama setiap barang
+    semuaKartu.forEach(function(kartu) {
+
+        const namaBarang = kartu.querySelector("h3")
+            .textContent.toLowerCase();
+
+        if (namaBarang.includes(kataKunci)) {
+            kartu.style.display = "block";
+        } else {
+            kartu.style.display = "none";
+        }
+
+    });
+
+});

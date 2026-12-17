@@ -234,3 +234,24 @@ footer {
 .form-laporan button:hover {
     background-color: #104d80;
 }
+
+
+/* PENCARIAN LAPORAN */
+.search-box {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 5px rgba(23, 105, 170, 0.3);
+}
