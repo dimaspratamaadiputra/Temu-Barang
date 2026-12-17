@@ -75,31 +75,45 @@ formLaporan.addEventListener("submit", function(event) {
 });
 
 
-// Fitur pencarian laporan
+
+// Fitur pencarian dan filter laporan
 const pencarianLaporan = document.getElementById("pencarianLaporan");
+const filterStatus = document.getElementById("filterStatus");
 
-pencarianLaporan.addEventListener("input", function() {
+// Fungsi pencarian dan filter
+function filterLaporan() {
 
-    // Mengambil kata yang dicari
     const kataKunci = pencarianLaporan.value.toLowerCase();
+    const statusDipilih = filterStatus.value;
 
-    // Mengambil semua kartu laporan
     const semuaKartu = document.querySelectorAll(
         "#daftarLaporan .report-card"
     );
 
-    // Memeriksa nama setiap barang
     semuaKartu.forEach(function(kartu) {
 
         const namaBarang = kartu.querySelector("h3")
             .textContent.toLowerCase();
 
-        if (namaBarang.includes(kataKunci)) {
+        const informasiStatus = kartu.querySelectorAll("p")[0]
+            .textContent;
+
+        const cocokNama = namaBarang.includes(kataKunci);
+
+        const cocokStatus = statusDipilih === "" ||
+            informasiStatus.includes("Barang " + statusDipilih);
+
+        if (cocokNama && cocokStatus) {
             kartu.style.display = "block";
         } else {
             kartu.style.display = "none";
         }
 
     });
+}
 
-});
+// Jalankan filter ketika pengguna mengetik
+pencarianLaporan.addEventListener("input", filterLaporan);
+
+// Jalankan filter ketika pengguna memilih status
+filterStatus.addEventListener("change", filterLaporan);
