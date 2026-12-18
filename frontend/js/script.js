@@ -6,6 +6,7 @@ document.getElementById("tahun").textContent = tahunSekarang;
 // Mengambil elemen HTML
 const formLaporan = document.getElementById("formLaporan");
 const daftarLaporan = document.getElementById("daftarLaporan");
+const emptyState = document.getElementById("emptyState");
 
 // Mengambil data laporan dari LocalStorage
 let dataLaporan = JSON.parse(
@@ -105,6 +106,9 @@ formLaporan.addEventListener("submit", function(event) {
     // Menampilkan laporan baru
     tampilkanLaporan(laporanBaru);
 
+    // Perbarui empty state setelah laporan ditambahkan
+    filterLaporan();
+
     // Mengosongkan form
     formLaporan.reset();
 
@@ -141,12 +145,19 @@ function filterLaporan() {
             informasiStatus.includes("Barang " + statusDipilih);
 
         if (cocokNama && cocokStatus) {
-            kartu.style.display = "block";
+            kartu.style.display = "";
         } else {
             kartu.style.display = "none";
         }
 
     });
+
+    const jumlahTampil = Array.from(semuaKartu)
+        .filter(function(kartu) {
+            return kartu.style.display !== "none";
+        }).length;
+
+    emptyState.hidden = jumlahTampil > 0;
 }
 
 // Jalankan filter ketika pengguna mengetik
@@ -154,6 +165,9 @@ pencarianLaporan.addEventListener("input", filterLaporan);
 
 // Jalankan filter ketika pengguna memilih status
 filterStatus.addEventListener("change", filterLaporan);
+
+// Tampilkan empty state bila tidak ada laporan yang cocok saat halaman dimuat
+filterLaporan();
 
 // Menutup modal detail
 const modalDetail = document.getElementById("modalDetail");

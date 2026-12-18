@@ -147,13 +147,14 @@
         type="text"
         id="pencarianLaporan"
         placeholder="Cari nama barang..."
+        aria-label="Cari laporan berdasarkan nama barang"
     >
 </div>
 
 
 <!-- Filter Status Barang -->
 <div class="filter-box">
-    <select id="filterStatus">
+    <select id="filterStatus" aria-label="Filter laporan berdasarkan status barang">
         <option value="">Semua Barang</option>
         <option value="Hilang">Barang Hilang</option>
         <option value="Ditemukan">Barang Ditemukan</option>
@@ -179,6 +180,10 @@
             <p>Lokasi: Area Parkir</p>
         </div>
     </div>
+
+    <p class="empty-state" id="emptyState" role="status" aria-live="polite" hidden>
+        Tidak ada laporan yang sesuai dengan pencarian atau filter.
+    </p>
 </section>
 
     <!-- Footer -->

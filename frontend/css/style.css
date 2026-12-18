@@ -235,16 +235,17 @@ body {
 }
 
 .report-container {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 25px;
-    flex-wrap: wrap;
-    margin-top: 35px;
+    width: 100%;
+    max-width: 890px;
+    margin: 35px auto 0;
 }
 
 .report-card {
     background-color: white;
-    width: 280px;
+    width: 100%;
     padding: 30px 20px;
     border-radius: 10px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
@@ -467,15 +468,18 @@ footer {
 
 /* PENCARIAN LAPORAN */
 .search-box {
-    max-width: 500px;
-    margin: 30px auto;
+    width: 100%;
+    max-width: 890px;
+    margin: 30px auto 15px;
 }
 
 .search-box input {
+    display: block;
     width: 100%;
     padding: 15px;
     border: 1px solid #ccc;
     border-radius: 8px;
+    font-family: inherit;
     font-size: 16px;
     outline: none;
 }
@@ -488,16 +492,19 @@ footer {
 
 /* FILTER STATUS BARANG */
 .filter-box {
-    max-width: 500px;
-    margin: 15px auto 30px;
+    width: 100%;
+    max-width: 890px;
+    margin: 0 auto 30px;
 }
 
 .filter-box select {
+    display: block;
     width: 100%;
     padding: 14px;
     border: 1px solid #ccc;
     border-radius: 8px;
     background-color: white;
+    font-family: inherit;
     font-size: 15px;
     cursor: pointer;
 }
@@ -505,6 +512,25 @@ footer {
 .filter-box select:focus {
     outline: none;
     border-color: #1769aa;
+    box-shadow: 0 0 5px rgba(23, 105, 170, 0.3);
+}
+
+/* EMPTY STATE */
+.empty-state {
+    width: 100%;
+    max-width: 890px;
+    margin: 0 auto;
+    padding: 28px 20px;
+    background-color: white;
+    border: 1px dashed #b9c9d9;
+    border-radius: 10px;
+    color: #5a6b7d;
+    font-size: 15px;
+    text-align: center;
+}
+
+.empty-state[hidden] {
+    display: none;
 }
 
 /* TOMBOL DETAIL */
