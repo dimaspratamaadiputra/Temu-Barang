@@ -399,13 +399,37 @@ footer {
     gap: 15px;
 }
 
+.form-laporan .form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.form-laporan .form-group label {
+    display: block;
+    width: 100%;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    text-align: left;
+}
+
 .form-laporan input,
-.form-laporan select {
+.form-laporan select,
+.form-laporan textarea {
     width: 100%;
     padding: 13px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.form-laporan textarea {
+    resize: vertical;
+    min-height: 100px;
 }
 
 .form-laporan button {
