@@ -437,6 +437,19 @@ footer {
     max-width: 100%;
 }
 
+.form-laporan input::placeholder,
+.form-laporan textarea::placeholder {
+    color: #8a94a3;
+}
+
+.form-laporan input:focus,
+.form-laporan select:focus,
+.form-laporan textarea:focus {
+    outline: none;
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.15);
+}
+
 .form-laporan button {
     padding: 13px;
     background-color: #1769aa;
