@@ -1,50 +1,225 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - TEMU BARANG</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 
+    <!-- Topbar -->
     <header class="dashboard-header">
-        <h1>TEMU BARANG</h1>
-        <a href="index.html">Kembali ke Beranda</a>
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                </span>
+                <span class="logo-text">TEMU<strong>BARANG</strong></span>
+            </a>
+
+            <nav class="header-nav" aria-label="Navigasi utama">
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang</a>
+                <a href="index.html#laporan">Laporan Barang</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="index.html" class="btn-ghost">Kembali ke Beranda</a>
+                <a href="login.html" class="btn-primary">
+                    Login
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
     </header>
 
     <main class="dashboard-container">
+
+        <!-- Banner Sambutan -->
         <section class="welcome-section">
-            <h2>Dashboard Pengguna</h2>
-            <p>Selamat datang di halaman dashboard TEMU BARANG.</p>
+            <div class="welcome-glow"></div>
+            <div class="welcome-content">
+                <span class="welcome-badge">
+                    <span class="badge-dot"></span>
+                    Dashboard Pengguna
+                </span>
+                <h2>Selamat datang di TEMU BARANG</h2>
+                <p>Pantau laporan barang hilang dan ditemukan, lalu kelola laporanmu dengan mudah di satu tempat.</p>
+
+                <div class="welcome-actions">
+                    <a href="index.html#laporan" class="btn-white">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Buat Laporan Barang
+                    </a>
+                    <a href="index.html" class="btn-glass">Lihat Daftar Barang</a>
+                </div>
+            </div>
+
+            <div class="welcome-illustration" aria-hidden="true">
+                <span class="ill-ring ill-ring-1"></span>
+                <span class="ill-ring ill-ring-2"></span>
+                <span class="ill-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                </span>
+            </div>
         </section>
 
+        <!-- Ringkasan Statistik -->
         <section class="summary-section">
-            <div class="summary-card">
-                <h3>Total Laporan</h3>
-                <p id="totalLaporan">0</p>
+            <div class="summary-card summary-total">
+                <span class="summary-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                </span>
+                <div class="summary-info">
+                    <h3>Total Laporan</h3>
+                    <p id="totalLaporan">0</p>
+                    <span class="summary-note">Semua laporan yang tersimpan</span>
+                </div>
             </div>
 
-            <div class="summary-card">
-                <h3>Barang Hilang</h3>
-                <p id="barangHilang">0</p>
+            <div class="summary-card summary-hilang">
+                <span class="summary-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                </span>
+                <div class="summary-info">
+                    <h3>Barang Hilang</h3>
+                    <p id="barangHilang">0</p>
+                    <span class="summary-note">Menunggu ditemukan pemiliknya</span>
+                </div>
             </div>
 
-            <div class="summary-card">
-                <h3>Barang Ditemukan</h3>
-                <p id="barangDitemukan">0</p>
+            <div class="summary-card summary-ditemukan">
+                <span class="summary-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </span>
+                <div class="summary-info">
+                    <h3>Barang Ditemukan</h3>
+                    <p id="barangDitemukan">0</p>
+                    <span class="summary-note">Sudah dilaporkan ditemukan</span>
+                </div>
             </div>
         </section>
 
-        <section class="dashboard-menu">
-            <h2>Menu Pengguna</h2>
+        <!-- Konten Bawah -->
+        <div class="dashboard-grid">
 
-            <a href="index.html#lapor">Buat Laporan Barang</a>
-            <a href="index.html">Lihat Daftar Barang</a>
-            <a href="login.html">Login</a>
-        </section>
+            <!-- Menu Pengguna -->
+            <section class="dashboard-menu">
+                <div class="section-head">
+                    <h2>Menu Pengguna</h2>
+                    <p>Pilih menu yang ingin kamu buka.</p>
+                </div>
+
+                <div class="menu-list">
+                    <a href="index.html#laporan" class="menu-card">
+                        <span class="menu-icon menu-icon-blue" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </span>
+                        <span class="menu-text">
+                            <strong>Buat Laporan Barang</strong>
+                            <small>Laporkan barang yang hilang atau ditemukan.</small>
+                        </span>
+                        <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </a>
+
+                    <a href="index.html" class="menu-card">
+                        <span class="menu-icon menu-icon-sky" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </span>
+                        <span class="menu-text">
+                            <strong>Lihat Daftar Barang</strong>
+                            <small>Cari dan filter laporan barang di beranda.</small>
+                        </span>
+                        <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </a>
+
+                    <a href="login.html" class="menu-card">
+                        <span class="menu-icon menu-icon-teal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                                <polyline points="10 17 15 12 10 7"/>
+                                <line x1="15" y1="12" x2="3" y2="12"/>
+                            </svg>
+                        </span>
+                        <span class="menu-text">
+                            <strong>Login</strong>
+                            <small>Masuk ke akun TEMU BARANG kamu.</small>
+                        </span>
+                        <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Laporan Terbaru -->
+            <section class="recent-section">
+                <div class="section-head">
+                    <h2>Laporan Terbaru</h2>
+                    <p>Aktivitas laporan terakhir yang tersimpan.</p>
+                </div>
+
+                <div class="recent-list" id="laporanTerbaru">
+                    <div class="recent-empty" id="laporanKosong">
+                        <span class="recent-empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </span>
+                        <strong>Belum ada laporan</strong>
+                        <small>Laporan yang kamu buat akan muncul di sini.</small>
+                    </div>
+                </div>
+            </section>
+
+        </div>
     </main>
+
+    <footer class="dashboard-footer">
+        <p>&copy; <span id="tahun"></span> TEMU BARANG. Semua Hak Dilindungi.</p>
+    </footer>
 
     <script src="js/dashboard.js"></script>
 </body>
