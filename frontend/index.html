@@ -27,8 +27,8 @@
                 <span class="logo-text">TEMU<strong>BARANG</strong></span>
             </a>
 
-            <ul class="nav-menu">
-                <li><a href="#beranda">Beranda</a></li>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#beranda" class="active" aria-current="location">Beranda</a></li>
                 <li><a href="#tentang">Tentang</a></li>
                 <li><a href="#laporan">Laporan Barang</a></li>
             </ul>
@@ -43,7 +43,14 @@
                     </svg>
                     Dashboard
                 </a>
-                <a href="login.html" class="btn-login">Login</a>
+                <a href="login.html" class="btn-login">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                    Login
+                </a>
                 <a href="register.html" class="btn-register">
                     Daftar
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -75,11 +82,29 @@
     <section class="about" id="tentang">
         <h2>Tentang TEMU BARANG</h2>
 
-        <p>
+        <p class="about-lead">
             TEMU BARANG merupakan platform informasi barang
             hilang dan ditemukan yang memudahkan pengguna
             untuk saling membantu menemukan barang.
         </p>
+
+        <ol class="about-steps">
+            <li class="about-step">
+                <span class="step-number" aria-hidden="true">1</span>
+                <h3>Laporkan</h3>
+                <p>Isi formulir laporan barang hilang atau ditemukan lengkap dengan lokasi, deskripsi, dan tanggal kejadian.</p>
+            </li>
+            <li class="about-step">
+                <span class="step-number" aria-hidden="true">2</span>
+                <h3>Verifikasi</h3>
+                <p>Cocokkan ciri-ciri barang melalui detail laporan sebelum menghubungi pelapor atau penemu.</p>
+            </li>
+            <li class="about-step">
+                <span class="step-number" aria-hidden="true">3</span>
+                <h3>Klaim</h3>
+                <p>Ajukan klaim dengan bukti kepemilikan yang sesuai, lalu ambil barang di lokasi yang disepakati.</p>
+            </li>
+        </ol>
     </section>
 
     

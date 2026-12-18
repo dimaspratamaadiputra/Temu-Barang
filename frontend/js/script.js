@@ -196,29 +196,64 @@ function filterLaporan() {
     emptyState.hidden = jumlahTampil > 0;
 }
 
-// Jalankan filter ketika pengguna mengetik
 pencarianLaporan.addEventListener("input", filterLaporan);
 
-// Jalankan filter ketika pengguna memilih status
 filterStatus.addEventListener("change", filterLaporan);
 
-// Tampilkan empty state bila tidak ada laporan yang cocok saat halaman dimuat
 filterLaporan();
 
-// Menutup modal detail
 const modalDetail = document.getElementById("modalDetail");
 const tutupDetail = document.getElementById("tutupDetail");
 
-// Tombol tutup
 tutupDetail.addEventListener("click", function(event) {
     event.preventDefault();
 
     modalDetail.style.display = "none";
 });
 
-// Menutup modal ketika klik area luar
 modalDetail.addEventListener("click", function(event) {
     if (event.target === modalDetail) {
         modalDetail.style.display = "none";
     }
+});
+
+const navLinks = document.querySelectorAll(".nav-menu a");
+
+function tandaiMenuAktif(id) {
+    navLinks.forEach(function(link) {
+        const aktif = link.getAttribute("href") === "#" + id;
+        link.classList.toggle("active", aktif);
+        if (aktif) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
+if (navLinks.length && "IntersectionObserver" in window) {
+    const bagian = document.querySelectorAll("section[id]");
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                tandaiMenuAktif(entry.target.id);
+            }
+        });
+    }, {
+        rootMargin: "-45% 0px -45% 0px",
+        threshold: 0
+    });
+
+    bagian.forEach(function(sec) {
+        observer.observe(sec);
+    });
+}
+
+navLinks.forEach(function(link) {
+    link.addEventListener("click", function() {
+        const href = link.getAttribute("href") || "";
+        if (href.startsWith("#")) {
+            tandaiMenuAktif(href.slice(1));
+        }
+    });
 });
