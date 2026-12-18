@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Laporan - TEMU BARANG</title>
+  <link rel="stylesheet" href="laporan.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../frontend/index.html">TEMU BARANG</a>
+    <nav><a href="../riwayat/riwayat.html">Kembali ke riwayat</a></nav>
+  </header>
+  <main class="container">
+    <section class="panel">
+      <h1>Edit Laporan Barang</h1>
+      <p class="muted">Perbarui informasi laporan, lalu simpan perubahan.</p>
+      <div id="notifikasi" class="notice" role="status" aria-live="polite"></div>
+      <form id="formEdit">
+        <label for="nama">Nama barang</label>
+        <input id="nama" type="text" required maxlength="120">
+        <label for="status">Status barang</label>
+        <select id="status" required><option value="">Pilih status</option><option value="Hilang">Hilang</option><option value="Ditemukan">Ditemukan</option></select>
+        <label for="lokasi">Lokasi</label>
+        <input id="lokasi" type="text" required maxlength="200">
+        <label for="deskripsi">Deskripsi</label>
+        <textarea id="deskripsi" rows="4" maxlength="1000"></textarea>
+        <label for="tanggal">Tanggal kejadian</label>
+        <input id="tanggal" type="date" required>
+        <div class="actions"><button type="submit">Simpan perubahan</button><a class="secondary" href="../riwayat/riwayat.html">Batal</a></div>
+      </form>
+    </section>
+  </main>
+  <script src="laporan.js"></script>
+</body>
+</html>

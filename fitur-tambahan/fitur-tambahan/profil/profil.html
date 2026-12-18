@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Pengguna - TEMU BARANG</title>
+  <link rel="stylesheet" href="profil.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../frontend/index.html">TEMU BARANG</a>
+    <nav><a href="../riwayat/riwayat.html">Riwayat Laporan</a><a href="../../frontend/dashboard.html">Dashboard</a></nav>
+  </header>
+  <main class="container">
+    <section class="panel">
+      <h1>Profil Pengguna</h1>
+      <p class="muted">Lihat dan perbarui informasi profil kamu.</p>
+      <div id="notifikasi" class="notice" role="status" aria-live="polite"></div>
+      <form id="formProfil">
+        <label for="nama">Nama lengkap</label>
+        <input id="nama" name="nama" type="text" maxlength="100" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" maxlength="150" required>
+        <label for="telepon">Nomor telepon</label>
+        <input id="telepon" name="telepon" type="tel" maxlength="20" placeholder="Contoh: 081234567890">
+        <label for="alamat">Alamat</label>
+        <textarea id="alamat" name="alamat" rows="3" maxlength="300"></textarea>
+        <div class="actions">
+          <button type="submit">Simpan perubahan</button>
+          <a class="secondary" href="../riwayat/riwayat.html">Lihat riwayat laporan</a>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="profil.js"></script>
+</body>
+</html>
