@@ -428,8 +428,13 @@ footer {
 }
 
 .form-laporan textarea {
+    display: block;
+    width: 100%;
+    min-height: 104px;
+    height: 104px;
+    line-height: 1.5;
     resize: vertical;
-    min-height: 100px;
+    max-width: 100%;
 }
 
 .form-laporan button {
