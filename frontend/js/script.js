@@ -18,25 +18,56 @@ function tampilkanLaporan(data) {
     const kartu = document.createElement("div");
     kartu.classList.add("report-card");
 
+    // Header: judul + badge status
+    const header = document.createElement("div");
+    header.classList.add("card-header");
+
     const judul = document.createElement("h3");
     judul.textContent = data.nama;
 
-    const status = document.createElement("p");
-    status.textContent = "Status: Barang " + data.status;
+    const badge = document.createElement("span");
+    const statusNormal = (data.status || "").trim();
+    badge.classList.add("status-badge");
+    badge.classList.add(
+        statusNormal.toLowerCase() === "hilang"
+            ? "status-hilang"
+            : "status-ditemukan"
+    );
+    badge.textContent = "Barang " + statusNormal;
+    badge.dataset.status = statusNormal;
 
+    header.append(judul, badge);
+
+    // Lokasi
     const lokasi = document.createElement("p");
-    lokasi.textContent = "Lokasi: " + data.lokasi;
+    const lokasiLabel = document.createElement("span");
+    lokasiLabel.classList.add("meta-label");
+    lokasiLabel.textContent = "Lokasi: ";
+    const lokasiValue = document.createElement("span");
+    lokasiValue.classList.add("meta-value");
+    lokasiValue.textContent = data.lokasi || "-";
+    lokasi.append(lokasiLabel, lokasiValue);
 
+    // Tanggal kejadian
+    const tanggal = document.createElement("p");
+    tanggal.classList.add("card-date");
+    const tanggalLabel = document.createElement("span");
+    tanggalLabel.classList.add("meta-label");
+    tanggalLabel.textContent = "Tanggal: ";
+    const tanggalValue = document.createElement("span");
+    tanggalValue.classList.add("meta-value");
+    tanggalValue.textContent = data.tanggal || "-";
+    tanggal.append(tanggalLabel, tanggalValue);
+
+    // Cuplikan deskripsi singkat
     const deskripsi = document.createElement("p");
-deskripsi.textContent = "Deskripsi: " + (data.deskripsi || "-");
-
-const tanggal = document.createElement("p");
-tanggal.textContent = "Tanggal: " + (data.tanggal || "-");
-
-
+    deskripsi.classList.add("card-desc");
+    const deskripsiText = (data.deskripsi || "-").trim();
+    deskripsi.textContent = deskripsiText;
 
     // Tombol detail
     const tombolDetail = document.createElement("button");
+    tombolDetail.type = "button";
     tombolDetail.textContent = "Lihat Detail";
     tombolDetail.classList.add("detail-button");
 
@@ -44,19 +75,22 @@ tanggal.textContent = "Tanggal: " + (data.tanggal || "-");
         document.getElementById("detailNama").textContent = data.nama;
         document.getElementById("detailStatus").textContent =
             "Barang " + data.status;
-        document.getElementById("detailLokasi").textContent = data.lokasi;
+        document.getElementById("detailLokasi").textContent = data.lokasi || "-";
+        document.getElementById("detailDeskripsi").textContent =
+            data.deskripsi || "-";
+        document.getElementById("detailTanggal").textContent =
+            data.tanggal || "-";
 
         document.getElementById("modalDetail").style.display = "flex";
     });
 
     kartu.append(
-    judul,
-    status,
-    lokasi,
-    deskripsi,
-    tanggal,
-    tombolDetail
-);
+        header,
+        lokasi,
+        tanggal,
+        deskripsi,
+        tombolDetail
+    );
 
     daftarLaporan.prepend(kartu);
 }
@@ -136,8 +170,10 @@ function filterLaporan() {
         const namaBarang = kartu.querySelector("h3")
             .textContent.toLowerCase();
 
-        const informasiStatus = kartu.querySelectorAll("p")[0]
-            .textContent;
+        const badgeStatus = kartu.querySelector(".status-badge");
+        const informasiStatus = badgeStatus
+            ? badgeStatus.textContent
+            : "";
 
         const cocokNama = namaBarang.includes(kataKunci);
 
